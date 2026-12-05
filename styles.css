@@ -1,4 +1,4 @@
-/* OVK Group 48 — демо. Mobile-first. Палитра из их фото: светлые серо-бежевые фасады, дерево, чёрный; акцент — оранжевый из их чек-листа (vk_41). */
+/* OVK Group 48 — сайт. Mobile-first. Палитра из их фото: светлые серо-бежевые фасады, дерево, чёрный; акцент — оранжевый из их чек-листа (vk_41). */
 
 @font-face { font-family: "Geologica"; src: url(geologica-cyrillic-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
 @font-face { font-family: "Geologica"; src: url(geologica-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2191, U+2193, U+2212, U+2215; }
@@ -104,7 +104,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 32px; }
 .hero-media { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hm { margin: 0; overflow: hidden; border-radius: 14px; background: var(--paper-2); }
-.hm-a { height: 292px; }
+.hm-a { height: 272px; }
 .hm-b { display: none; }
 .hm img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
 .ph-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
@@ -118,6 +118,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero .btn-main { width: 100%; margin-top: 16px; min-height: 56px; font-size: 17px; }
 .hero-types { margin-top: 20px; }
 .hero-types-q { font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
+.hero-facts { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; color: var(--ink); }
+.hero-facts li { position: relative; padding-left: 18px; }
+.hero-facts li::before { content: ""; position: absolute; left: 0; top: .66em; width: 8px; height: 2px; background: var(--oak); }
+.hero-facts a { text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.promos { display: grid; gap: 8px; margin-bottom: 14px; }
+.promos[hidden] { display: none; }
+.promo { padding: 10px 14px; border-radius: 10px; background: var(--acc-tint); box-shadow: inset 3px 0 0 var(--acc); }
+.promo-t { font-weight: 600; line-height: 1.3; }
+.promo-k { display: inline-block; margin-right: 8px; font: 700 11px/1 var(--text); letter-spacing: .05em; text-transform: uppercase; color: var(--oak); vertical-align: 2px; }
+.promo-x { margin-top: 2px; font-size: 15px; }
+.promo-d { margin-top: 2px; font-size: 13px; color: var(--ink-2); }
 .hero-rating { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 18px; font-size: 15px; color: var(--ink-2); }
 .hero-rating strong { color: var(--ink); }
 .hero-rating a { display: inline-flex; align-items: center; min-height: 32px; }
@@ -144,6 +155,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .lead { font-size: clamp(18px, 1.3vw, 22px); margin-top: 18px; max-width: 30em; }
   .hero .btn-main { margin-top: 28px; min-height: 60px; padding-inline: 28px; font-size: 18px; }
   .hero-types { margin-top: 32px; }
+  .hero-facts { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; }
+  .hero-facts li { white-space: nowrap; }
 }
 
 /* ===== Расчёт ===== */
@@ -196,6 +209,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .type-btn .draw, .shape-btn .draw { width: 56px; height: 42px; color: var(--on-night-2); }
 .type-btn[aria-pressed="true"], .shape-btn[aria-pressed="true"] { border-color: var(--acc); background: var(--night-2); box-shadow: inset 0 0 0 1px var(--acc); }
 .type-btn[aria-pressed="true"] .draw, .shape-btn[aria-pressed="true"] .draw { color: var(--acc); }
+.tb-l { display: flex; flex-direction: column; gap: 4px; }
+.tb-p { font-weight: 500; font-size: 14px; color: var(--acc); font-variant-numeric: tabular-nums; }
+.price-note { font-size: 14px; color: var(--on-night-2); max-width: 46em; }
 .shape-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .shape-btn { min-height: 96px; }
 
@@ -233,6 +249,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .send-status { min-height: 0; font-size: 15px; line-height: 1.45; color: var(--on-night); }
 .send-status:not(:empty) { padding: 12px 14px; border-radius: 10px; background: var(--status-bg); border: 1px solid var(--status-edge); }
 @media (prefers-reduced-motion: no-preference) { .send-status.flash { animation: flash .6s var(--ease); } @keyframes flash { from { opacity: .3; transform: translateY(4px); } } }
+.privacy { font-size: 14px; line-height: 1.45; color: var(--on-night-2); }
+.privacy a { color: var(--on-night); }
 .cheat { padding: 14px 16px; border: 1px solid var(--rule-night); border-radius: var(--r); transition: border-color .3s var(--ease), background-color .3s var(--ease); }
 .cheat.is-call { border-color: var(--acc); background: var(--night-2); }
 .cheat-title { font: 600 15px/1.2 var(--display); margin-bottom: 8px; }
@@ -253,6 +271,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #msg:focus { outline: none; }
 .preview-body:focus-within { outline: 2px solid var(--acc); outline-offset: 3px; }
 .msg-hint { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-2); }
+/* Что вы получите: правая колонка расчёта на ПК (на телефоне не нужна — там шаги идут подряд) */
+.gets { display: none; }
+@media (min-width: 1024px) {
+  .gets { display: block; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--rule-night); }
+  .gets-title { font: 600 17px/1.2 var(--display); margin-bottom: 14px; }
+  .gets ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .gets li { position: relative; padding-left: 30px; font-size: 15.5px; line-height: 1.45; color: var(--on-night-2); }
+  .gets li strong { color: var(--on-night); font-weight: 600; }
+  .gets li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 8px; border-left: 2px solid var(--acc); border-bottom: 2px solid var(--acc); transform: rotate(-45deg); }
+  .gets a { color: var(--on-night); text-decoration-color: var(--acc); }
+  .gets-note { margin-top: 18px; font-size: 14px; line-height: 1.45; color: var(--on-night-2); }
+  .preview[data-step="4"] .gets { display: none; }
+}
 
 @media (min-width: 640px) {
   .type-grid { grid-template-columns: repeat(3, 1fr); }
@@ -302,6 +333,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .notes { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 34em; }
 .notes li { position: relative; padding-left: 18px; }
 .notes li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 2px; background: var(--oak); }
+.work-text { margin-top: 12px; display: grid; gap: 8px; max-width: 34em; }
+.work-post { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; font-weight: 600; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.work-post .ico { width: 16px; height: 16px; }
+/* Хвост ленты: на телефоне не нужен, на ПК заполняет пустое место в ряду и ведёт к расчёту */
+.strip-end { display: none; }
 .btn-like { margin-top: 18px; background: transparent; border-color: var(--ink); color: var(--ink); min-height: 48px; }
 .btn-like.is-on { background: var(--ink); color: var(--paper); }
 .more { margin-top: 32px; width: 100%; }
@@ -319,6 +355,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .work h3 { font-size: clamp(24px, 1.7vw, 30px); }
   .work-strip { margin: 0; padding: 0; scroll-padding-inline: 0; gap: 12px; }
   .wp.wide { width: auto; height: var(--sh); }
+  .strip-end { display: flex; flex: 1 1 260px; min-width: 200px; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 8px; height: var(--sh); padding: 28px; border-radius: 10px; background: var(--paper-2); scroll-snap-align: end; }
+  .strip-end .se-t { font: 600 clamp(20px, 1.5vw, 26px)/1.2 var(--display); letter-spacing: -0.015em; }
+  .strip-end .se-p { color: var(--ink-2); max-width: 22em; }
+  .strip-end .btn-like { margin-top: 10px; }
 }
 
 .hm-cap .cap-long { display: none; }
@@ -330,6 +370,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .strip-nav.prev { left: 14px; } .strip-nav.next { right: 14px; }
   .strip-nav[disabled] { opacity: 0; pointer-events: none; }
   .strip-nav .ico { width: 22px; height: 22px; }
+}
+
+/* ===== Мебель для организаций ===== */
+.orgs { padding-top: 8px; padding-bottom: 48px; }
+.orgs-head h2 { font-size: 26px; }
+.orgs-head p { margin-top: 10px; color: var(--ink-2); max-width: 40em; }
+.org-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
+.org { display: grid; gap: 6px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.org h3 { font-size: 19px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.org-place { font: 400 14px/1.3 var(--text); color: var(--ink-2); letter-spacing: 0; }
+.org-cap { color: var(--ink-2); }
+.org-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+.org-links a { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-weight: 500; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.org-links .ico { width: 14px; height: 14px; }
+.org-photos { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 8px; }
+.org-photos .ph-btn { flex: none; width: 140px; height: 105px; border-radius: 8px; overflow: hidden; }
+.org-photos img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 720px) { .org-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; } }
+@media (min-width: 1024px) {
+  .orgs { padding-bottom: clamp(64px, 6vw, 112px); }
+  .orgs-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 88px); align-items: end; padding-top: 40px; border-top: 1px solid var(--line); }
+  .orgs-head h2 { font-size: clamp(28px, 2.2vw, 40px); }
+  .orgs-head p { margin: 0; font-size: 18px; }
+  .org-list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 3vw, 56px); margin-top: 32px; }
+  .org { padding: 22px 0; }
+  .org h3 { font-size: clamp(20px, 1.4vw, 24px); }
 }
 
 /* ===== Как работаем ===== */
@@ -346,6 +412,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .process-list blockquote { margin: 12px 0 0; padding: 12px 14px; background: var(--paper); border-radius: 10px; }
 .process-list blockquote p { margin: 0; color: var(--ink); font-size: 15px; }
 .process-list blockquote footer { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+.process-list p strong { color: var(--ink); font-weight: 600; }
+/* Рассрочка: два способа раздельно */
+.pay { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); scroll-margin-top: 12px; }
+.pay[hidden] { display: none; }
+.pay-head h3 { font-size: 24px; }
+.pay-head p { margin-top: 8px; color: var(--ink-2); }
+.pay-cards { display: grid; gap: 12px; margin-top: 18px; }
+.pay-card { padding: 18px; border-radius: var(--r); background: var(--paper); }
+.pay-card h4 { margin: 0; font: 600 19px/1.2 var(--display); letter-spacing: -0.01em; }
+.pay-card p { margin-top: 8px; color: var(--ink-2); }
+.pay-card .pay-banks { color: var(--ink); font-weight: 600; }
+.pay-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pay-tags span { padding: 4px 10px; border-radius: 999px; background: var(--acc-tint); color: var(--ink); font-size: 14px; font-weight: 600; }
 @media (min-width: 1024px) {
   .process { padding: clamp(64px, 6vw, 112px) 0; }
   .process h2 { font-size: clamp(32px, 2.6vw, 48px); }
@@ -354,14 +433,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .process-list li::before { left: 44px; right: -24px; top: 17px; bottom: auto; width: auto; height: 1px; }
   .process-list li:last-child::before { display: none; }
   .process-list h3 { font-size: 20px; padding-top: 0; }
+  .pay { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 88px); align-items: start; margin-top: clamp(48px, 4vw, 72px); padding-top: 40px; }
+  .pay-head h3 { font-size: clamp(26px, 2vw, 36px); }
+  .pay-head p { font-size: 18px; }
+  .pay-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 0; }
+  .pay-card { padding: 24px; }
+  .pay-card h4 { font-size: 22px; }
 }
 
 /* ===== Кто делает ===== */
 .about { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 48px; padding-bottom: 48px; }
 .about h2 { font-size: 28px; }
 .about-lead { margin-top: 14px; font-size: 18px; line-height: 1.5; }
-.about-text > p + p { margin-top: 14px; color: var(--ink-2); }
-.about-text > p + p strong { color: var(--ink); font-weight: 600; }
+.about-facts { margin: 20px 0 0; display: grid; gap: 12px; }
+.about-facts div { display: grid; gap: 2px; }
+.about-facts dt { font-size: 14px; color: var(--ink-2); }
+.about-facts dd { margin: 0; font-weight: 500; }
 .about-quotes { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
 .about-quotes blockquote { margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
 .about-quotes p { font: 500 18px/1.4 var(--display); letter-spacing: -0.01em; }
@@ -371,12 +458,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about-photo img { width: 100%; height: 100%; object-fit: cover; }
 .about-photo figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
 @media (min-width: 1024px) {
-  .about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 88px); align-items: center; padding-top: clamp(64px, 6vw, 120px); padding-bottom: clamp(64px, 6vw, 120px); }
+  /* текст и фото выровнены по верху: на 1920 над заголовком больше нет пустого поля */
+  .about { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 88px); align-items: start; padding-top: clamp(64px, 6vw, 120px); padding-bottom: clamp(64px, 6vw, 120px); }
   .about h2 { font-size: clamp(32px, 2.6vw, 48px); }
   .about-lead { font-size: clamp(19px, 1.45vw, 24px); max-width: 32em; }
+  .about-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); }
   .about-quotes { grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
-  .about-photo { max-height: 82vh; }
-  .about-photo .ph-btn { max-height: calc(82vh - 30px); }
+  .about-photo .ph-btn { aspect-ratio: 4 / 5; max-height: min(78vh, 720px); }
 }
 
 /* ===== Отзывы ===== */
@@ -385,12 +473,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .reviews-score { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 10px; font-size: 16px; color: var(--ink-2); }
 .reviews-score strong { color: var(--ink); margin: 0 4px 0 6px; font-size: 18px; }
 .review-cols { margin-top: 24px; columns: 1; column-gap: 32px; }
-.rv { break-inside: avoid; margin: 0 0 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
-.rv p { font-size: 16px; line-height: 1.55; }
+.rv { break-inside: avoid; margin: 0 0 28px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.rv p { font-size: 16px; line-height: 1.6; }
+.rv-text { display: grid; gap: .65em; max-width: 38em; }
+/* главное в отзыве — жирным с мягкой подложкой, текст дословный */
+.rv-text strong { font-weight: 600; background: linear-gradient(transparent 58%, var(--acc-tint) 58%); padding: 0 1px; }
 .rv-add { margin-top: 10px; color: var(--ink-2); }
 .rv-add span { color: var(--ink); font-weight: 600; }
-.rv footer { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+.rv footer { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: baseline; margin-top: 14px; font-size: 14px; color: var(--ink-2); }
 .rv footer strong { color: var(--ink); font-size: 15px; }
+.rv-order { flex-basis: 100%; }
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--acc); text-decoration-thickness: 2px; text-underline-offset: .3em; }
 @media (min-width: 720px) { .review-cols { columns: 2; } }
 @media (min-width: 1024px) {
@@ -413,8 +505,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ch .ch-v { grid-row: 2; font: 600 20px/1.25 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ch .ico { grid-row: 1 / span 2; grid-column: 2; width: 24px; height: 24px; }
 a.ch:hover .ch-v { text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: .2em; }
-.ch-copy { grid-row: 1 / span 2; grid-column: 2; min-height: 44px; padding: 8px 12px; border: 1px solid var(--edge-night-2); border-radius: 999px; background: none; font-size: 14px; font-weight: 600; color: var(--on-night); }
-.ch-copy:hover { border-color: var(--on-night); }
+.ch-phone, .ch-addr { grid-template-columns: minmax(0, 1fr); }
+.ch-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.contacts .ch-acts .btn { flex: 1 1 140px; width: auto; min-height: 48px; margin: 0; padding: 10px 18px; }
+.ch-sub { font-size: 14px; color: var(--on-night-2); margin-top: 2px; }
+.ch-addr .ch-v { white-space: normal; font-size: 18px; }
+.ch-status { font-size: 15px; line-height: 1.45; }
+.ch-status:not(:empty) { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--status-bg); border: 1px solid var(--status-edge); }
 @media (min-width: 1024px) {
   .contacts { padding: clamp(64px, 6vw, 112px) 0; }
   .contacts-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 88px); align-items: center; }
@@ -424,12 +521,30 @@ a.ch:hover .ch-v { text-decoration: underline; text-decoration-color: var(--acc)
   .channels { margin: 0; }
   .ch { padding: 22px 0; }
   .ch .ch-v { font-size: clamp(24px, 2vw, 34px); }
+  .ch-phone { grid-template-columns: minmax(0, 1fr) auto; }
+  .ch-phone .ch-acts { grid-column: 2; grid-row: 1 / span 2; margin: 0; flex-wrap: nowrap; }
+  .contacts .ch-phone .ch-acts .btn { flex: none; }
+  .ch-addr .ch-v { font-size: clamp(19px, 1.4vw, 24px); }
 }
 
 /* ===== Подвал ===== */
-.site-foot { padding-top: 24px; padding-bottom: 96px; font-size: 14px; color: var(--ink-2); display: grid; gap: 6px; }
+.site-foot { padding-top: 24px; padding-bottom: 96px; font-size: 14px; color: var(--ink-2); display: grid; gap: 10px; }
+.foot-main { display: grid; gap: 4px; }
 .site-foot strong { color: var(--ink); }
-@media (min-width: 1024px) { .site-foot { padding-bottom: 32px; grid-template-columns: 1fr auto; } }
+.foot-links a { display: inline-flex; align-items: center; min-height: 32px; }
+.foot-demo[hidden] { display: none; }
+.foot-demo { color: var(--oak); }
+@media (min-width: 1024px) { .site-foot { padding-bottom: 32px; grid-template-columns: 1fr auto; align-items: start; } .foot-demo { grid-column: 1 / -1; } }
+
+/* ===== Состояние обновлений (?status) ===== */
+.status-panel { background: var(--ink); color: var(--paper); padding: 20px 0; font-size: 15px; }
+.status-panel h2 { font-size: 22px; }
+.status-panel h3 { margin-top: 16px; font-size: 17px; }
+.status-panel dl { margin: 12px 0 0; display: grid; gap: 8px; }
+.status-panel dt { color: var(--on-night-2); font-size: 13px; }
+.status-panel dd { margin: 0; }
+.status-panel ul { margin: 8px 0 0; padding-left: 1.2em; }
+.status-panel p { margin-top: 12px; }
 
 /* ===== Нижняя кнопка на телефоне ===== */
 .dock { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 14px; background: var(--acc); color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(29, 27, 25, .55); transform: translateY(160%); transition: transform .45s var(--ease); }
