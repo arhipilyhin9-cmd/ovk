@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Демо: OVK Group 48 — кухни и шкафы на заказ в Липецке</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Демо-макет сайта OVK Group 48: кухни, шкафы-купе, прихожие, спальни и детские на заказ в Липецке. Расчёт в трёх ценовых категориях.">
+<meta name="theme-color" content="#F3F0EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D1B19'/%3E%3Cpath d='M9 10h14v12H9z' fill='none' stroke='%23E57E12' stroke-width='2'/%3E%3Cpath d='M16 10v12' stroke='%23E57E12' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vk19-960.webp" as="image" type="image/webp" imagesrcset="vk19-480.webp 480w, vk19-960.webp 960w, vk19-1440.webp 1440w" imagesizes="(min-width: 1024px) 30vw, 100vw">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#raschet">К расчёту</a>
+
+<header class="site-head wrap">
+  <a class="brand" href="#top" aria-label="OVK Group 48, наверх">
+    <span class="brand-name">OVK Group 48</span>
+    <span class="brand-sub">кухни и шкафы на заказ</span>
+  </a>
+  <span class="demo-tag" title="Демо-макет: сайт не опубликован">демо</span>
+  <nav class="head-nav" aria-label="Разделы">
+    <a href="#raboty">Работы</a>
+    <a href="#raschet">Расчёт</a>
+    <a href="#kak">Как работаем</a>
+    <a href="#otzyvy">Отзывы</a>
+    <a href="#kontakty">Контакты</a>
+  </nav>
+  <a class="head-phone" data-phone href="tel:+79046827554"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 3.5h2.8l1.4 4.2-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4.2 1.4v2.8a2 2 0 0 1-2.1 2A16.6 16.6 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg><span data-phone-text>8 904 682-75-54</span></a>
+</header>
+
+<main id="top">
+  <section class="hero wrap" data-owner="hero" aria-labelledby="hero-title">
+    <div class="hero-media" id="hero-media"></div>
+    <div class="hero-text">
+      <h1 id="hero-title">Кухни и шкафы на&nbsp;заказ в&nbsp;Липецке</h1>
+      <p class="lead">Семейное производство со своим цехом с&nbsp;2020&nbsp;года. Один проект&nbsp;— три варианта под разный бюджет.</p>
+      <a class="btn btn-main" href="#raschet" data-start>Получить расчёт в трёх ценовых категориях</a>
+      <div class="hero-types">
+        <p class="hero-types-q" id="types-q">Или сразу выберите, что нужно:</p>
+        <ul class="chip-row" id="hero-types" aria-labelledby="types-q"></ul>
+      </div>
+      <p class="hero-rating" id="hero-rating"></p>
+    </div>
+  </section>
+
+  <section class="calc" id="raschet" data-owner="calc" aria-labelledby="calc-title">
+    <div class="wrap calc-grid">
+      <div class="calc-intro">
+        <h2 id="calc-title">Расчёт в трёх ценовых категориях</h2>
+        <p>Расскажите, что нужно, и Ольга посчитает три варианта одного проекта под разный бюджет. Вы сравните цены рядом и выберете.</p>
+        <div class="tiers" data-owner="tiers" aria-label="Один проект, три варианта">
+          <div class="tier-plan" aria-hidden="true" id="tier-plan"></div>
+          <ol class="tier-list">
+            <li><span class="tier-r">₽</span><span>Вариант 1</span></li>
+            <li><span class="tier-r">₽₽</span><span>Вариант 2</span></li>
+            <li><span class="tier-r">₽₽₽</span><span>Вариант 3</span></li>
+          </ol>
+          <p class="tier-note">Что отличает варианты, Ольга покажет в расчёте.</p>
+        </div>
+      </div>
+
+      <div class="calc-app" id="calc-app">
+        <ol class="steps" id="steps" aria-label="Шаги расчёта"></ol>
+        <div class="ref-banner" id="ref-banner" hidden></div>
+        <div class="step-panels" id="step-panels"></div>
+      </div>
+
+      <aside class="preview" id="preview" aria-label="Ваше сообщение">
+        <p class="preview-title">Ваше сообщение</p>
+        <div class="preview-body" id="preview-body" aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="works wrap" id="raboty" data-owner="works" aria-labelledby="works-title">
+    <div class="works-head">
+      <h2 id="works-title">Наши работы</h2>
+      <p>Всё снято у клиентов после установки. Понравилась работа — нажмите «Хочу похожую», и она попадёт в сообщение для расчёта.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Категории работ"></div>
+    <div class="work-list" id="work-list"></div>
+    <button class="btn btn-ghost more" id="more-works" hidden></button>
+  </section>
+
+  <section class="process" id="kak" data-owner="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <h2 id="process-title">Как мы работаем</h2>
+      <ol class="process-list" id="process-list"></ol>
+    </div>
+  </section>
+
+  <section class="about wrap" id="kto" data-owner="about" aria-labelledby="about-title">
+    <div class="about-text">
+      <h2 id="about-title">Кто делает вашу мебель</h2>
+      <p class="about-lead" id="about-lead"></p>
+      <p id="about-geo"></p>
+      <ul class="about-quotes" id="about-quotes"></ul>
+    </div>
+    <figure class="about-photo" id="about-photo"></figure>
+  </section>
+
+  <section class="reviews" id="otzyvy" data-owner="reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="reviews-head">
+        <h2 id="reviews-title">Отзывы</h2>
+        <p class="reviews-score" id="reviews-score"></p>
+      </div>
+      <div class="review-cols" id="review-list"></div>
+      <a class="link-arrow" id="reviews-all" target="_blank" rel="noopener">Все отзывы во ВКонтакте</a>
+    </div>
+  </section>
+
+  <section class="contacts" id="kontakty" data-owner="contacts" aria-labelledby="contacts-title">
+    <div class="wrap contacts-grid">
+      <div>
+        <h2 id="contacts-title">Обсудим вашу мебель</h2>
+        <p>Напишите или позвоните Ольге. Чтобы не объяснять всё с нуля, соберите сообщение для расчёта: это минута.</p>
+        <a class="btn btn-main" href="#raschet" data-start>Собрать сообщение для расчёта</a>
+      </div>
+      <ul class="channels" id="channels"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot wrap">
+  <p><strong>OVK Group 48</strong> · кухни и шкафы на заказ в Липецке · <span id="foot-geo"></span></p>
+  <p class="foot-demo" id="foot-demo"></p>
+</footer>
+
+<a class="dock" id="dock" href="#raschet" data-start aria-hidden="true" tabindex="-1">Расчёт в трёх ценовых категориях</a>
+
+<dialog class="lightbox" id="lightbox" aria-label="Фото работы">
+  <div class="lb-inner">
+    <img id="lb-img" src="vk19-480.webp" alt="" loading="lazy">
+    <p class="lb-cap" id="lb-cap"></p>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</dialog>
+
+<noscript><p class="wrap">Для расчёта включите JavaScript или напишите нам во ВКонтакте: vk.ru/club144775041, телефон 8 904 682-75-54.</p></noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
